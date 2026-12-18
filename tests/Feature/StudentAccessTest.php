@@ -23,7 +23,12 @@ it('allows an authenticated user to create and view shared students', function (
     $this->actingAs($user)
         ->get(route('students.index'))
         ->assertOk()
-        ->assertSee('Sam Student');
+        ->assertDontSee('<td>Sam Student</td>', false);
+
+    $this->actingAs($user)
+        ->getJson(route('students.data', ['search' => 'Sam']))
+        ->assertOk()
+        ->assertJsonFragment(['name' => 'Sam Student']);
 });
 
 it('allows any authenticated user to manage a shared student created by another user', function () {

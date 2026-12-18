@@ -209,6 +209,7 @@ it('redirects unauthenticated users from protected routes to login', function (s
     'course store' => ['POST', '/courses'],
     'course update' => ['PUT', '/courses/1'],
     'course delete' => ['DELETE', '/courses/1'],
+    'course search' => ['GET', '/courses/search'],
     'students index' => ['GET', '/students'],
     'student create' => ['GET', '/students/create'],
     'student show' => ['GET', '/students/1'],
@@ -216,6 +217,7 @@ it('redirects unauthenticated users from protected routes to login', function (s
     'student store' => ['POST', '/students'],
     'student update' => ['PUT', '/students/1'],
     'student delete' => ['DELETE', '/students/1'],
+    'students data' => ['GET', '/students/data'],
     'logout' => ['POST', '/logout'],
 ]);
 
